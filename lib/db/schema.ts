@@ -17,6 +17,9 @@ export const user = pgTable("User", {
   id: uuid("id").primaryKey().notNull().defaultRandom(),
   email: varchar("email", { length: 64 }).unique(),
   password: varchar("password", { length: 64 }),
+  name: varchar("name", { length: 255 }),
+  emailVerified: timestamp("emailVerified", { mode: 'date' }),
+  image: text("image"),
 })
 
 export type User = InferSelectModel<typeof user>
@@ -57,6 +60,29 @@ export const accounts = pgTable(
       compoundKey: primaryKey({
         columns: [account.provider, account.providerAccountId],
       }),
+    },
+  ]
+)
+
+export const sessions = pgTable("sessions", {
+  id: uuid("id").primaryKey().notNull().defaultRandom(),
+  sessionToken: text("sessionToken").notNull().unique(),
+  userId: uuid("userId")
+    .notNull()
+    .references(() => user.id, { onDelete: "cascade" }),
+  expires: timestamp("expires", { mode: 'date' }).notNull(),
+})
+
+export const verificationTokens = pgTable(
+  "verification_tokens",
+  {
+    identifier: text("identifier").notNull(),
+    token: text("token").notNull().unique(),
+    expires: timestamp("expires", { mode: 'date' }).notNull(),
+  },
+  (vt) => [
+    {
+      compoundKey: primaryKey({ columns: [vt.identifier, vt.token] }),
     },
   ]
 )

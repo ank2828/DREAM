@@ -7,7 +7,7 @@ import { DrizzleAdapter } from "@auth/drizzle-adapter"
 import { db, getUser } from '@/lib/db/queries';
 
 import { authConfig } from './auth.config';
-import { accounts, user } from '@/lib/db/schema';
+import { accounts, user, sessions, verificationTokens } from '@/lib/db/schema';
 
 interface ExtendedSession extends Session {
   user: User;
@@ -24,6 +24,8 @@ export const {
   adapter: DrizzleAdapter(db, {
     usersTable: user,
     accountsTable: accounts,
+    sessionsTable: sessions,
+    verificationTokensTable: verificationTokens,
   }),
   providers: [
     // Credentials({
