@@ -39,8 +39,16 @@ export const {
     // }),
     GoogleProvider({
       allowDangerousEmailAccountLinking: true,
-      clientId: process.env.GOOGLE_CLIENT_ID,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+      clientId: process.env.GOOGLE_CLIENT_ID!,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+      authorization: {
+        params: {
+          prompt: "select_account",
+          access_type: "offline",
+          response_type: "code"
+        }
+      },
+      checks: ["state"] // Disable PKCE check
     })
   ],
   callbacks: {
