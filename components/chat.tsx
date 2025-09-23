@@ -127,7 +127,7 @@ export function Chat({
 
           {/* Show welcome message only when there are no messages */}
           {messages.length === 0 ? (
-            <div className="relative z-10 flex-1 flex flex-col justify-center items-center px-4">
+            <div className="relative z-10 flex-1 flex flex-col justify-center items-center px-4 pb-24">
               {/* Single Clear Glassmorphism Box */}
               <button
                 onClick={() => {
