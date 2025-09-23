@@ -114,21 +114,14 @@ export function Chat({
     return (
       <>
         <div className="relative flex flex-col min-w-0 h-dvh overflow-hidden">
-          {/* Sunset gradient background mimicking the LA/Miami vibe */}
+          {/* Sunset background image */}
           <div
             className="absolute inset-0 z-0"
             style={{
-              background: `
-                linear-gradient(
-                  to bottom,
-                  #2D1B69 0%,
-                  #8B3A62 25%,
-                  #CD5C5C 40%,
-                  #FF6B6B 55%,
-                  #FFA07A 70%,
-                  #FFB347 85%,
-                  #4A4E69 100%
-                )`
+              backgroundImage: `url('/images/ChatGPT Image Sep 22, 2025, 09_30_13 PM.png')`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              backgroundRepeat: 'no-repeat'
             }}
           />
 
