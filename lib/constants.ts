@@ -25,9 +25,9 @@ export const BANNER_THEMES = {
 } as const;
 
 // Base metadata used throughout the application
-export const BASE_SITE_URL = 'https://chat.pipedream.com';
-export const BASE_TITLE = 'MCP Chat by Pipedream';
-export const BASE_DESCRIPTION = 'Use MCP Chat by Pipedream to talk directly with 2,800+ APIs and supercharge your productivity';
+export const BASE_SITE_URL = 'https://thunderbird-labs.ai';
+export const BASE_TITLE = 'Thunderbird Labs - AI Development Assistant';
+export const BASE_DESCRIPTION = 'Accelerate your development workflow with Thunderbird Labs - an AI-powered assistant built with Vercel AI SDK, featuring intelligent code generation and seamless API integrations';
 
 export const BASE_METADATA = {
   metadataBase: new URL(BASE_SITE_URL),
@@ -37,7 +37,7 @@ export const BASE_METADATA = {
     title: BASE_TITLE,
     description: BASE_DESCRIPTION,
     url: BASE_SITE_URL,
-    siteName: BASE_TITLE,
+    siteName: 'Thunderbird Labs',
     locale: 'en_US',
     type: 'website',
     images: [
@@ -45,7 +45,7 @@ export const BASE_METADATA = {
         url: '/opengraph-image.png',
         width: 1200,
         height: 630,
-        alt: 'MCP Chat by Pipedream',
+        alt: 'Thunderbird Labs AI Assistant',
       }
     ],
   },
@@ -53,13 +53,13 @@ export const BASE_METADATA = {
     card: 'summary_large_image',
     title: BASE_TITLE,
     description: BASE_DESCRIPTION,
-    creator: '@pipedream',
+    creator: '@thunderbirdlabs',
     images: [
       {
         url: '/twitter-image.png',
         width: 1200,
         height: 630,
-        alt: 'MCP Chat by Pipedream',
+        alt: 'Thunderbird Labs AI Assistant',
       }
     ],
   },

@@ -26,6 +26,11 @@ yarn-error.log*
 # local env files
 .env
 .env*.local
+.env.production
+
+# deployment docs with secrets
+DEPLOY.md
+deploy-vercel.sh
 
 # vercel
 .vercel

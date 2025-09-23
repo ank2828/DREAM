@@ -15,6 +15,7 @@ import { useArtifactSelector } from '@/hooks/use-artifact';
 import { toast } from 'sonner';
 import Link from 'next/link';
 import { useEffectiveSession } from '@/hooks/use-effective-session';
+import { Button } from '@/components/ui/button';
 
 export function Chat({
   id,
@@ -118,43 +119,26 @@ export function Chat({
             <div className="flex-1 flex flex-col justify-center items-center px-4">
               <div className="text-center mb-8 max-w-3xl">
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 mb-2">
-                  <h1 className="text-3xl font-bold max-w-[280px] sm:max-w-none leading-tight">Welcome to MCP Chat by Pipedream</h1>
-                  <span className="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded dark:bg-blue-900 dark:text-blue-300 mt-1 sm:mt-0">
-                    Alpha
+                  <h1 className="text-3xl font-bold max-w-[280px] sm:max-w-none leading-tight bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">Thunderbird Labs AI Assistant</h1>
+                  <span className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white text-xs font-medium px-2.5 py-0.5 rounded mt-1 sm:mt-0">
+                    Beta
                   </span>
                 </div>
-                <p 
-                  className="text-muted-foreground max-w-sm mx-auto"
+                <p
+                  className="text-muted-foreground max-w-sm mx-auto mb-8"
                 >
-                  Chat directly with 2,800+ APIs powered by {" "}
-                  <Link
-                    className="font-medium underline underline-offset-4"
-                    href="https://pipedream.com/docs/connect/mcp/developers"
-                    target="_blank"
-                  >
-                    Pipedream Connect
-                  </Link>
+                  Accelerate your development with AI-powered assistance and seamless API integrations
                 </p>
+
+                {/* Simple Sign In Button */}
+                <Button
+                  onClick={() => window.location.href = '/api/auth/signin'}
+                  className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white hover:from-blue-700 hover:to-cyan-700 px-8 py-6 text-lg font-medium"
+                  size="lg"
+                >
+                  Sign In with Google
+                </Button>
               </div>
-              
-              {/* Centered input form for home page */}
-              <form className="w-full bg-background mb-4 max-w-3xl">
-                {!isReadonly && (
-                  <MultimodalInput
-                    chatId={id}
-                    input={input}
-                    setInput={setInput}
-                    handleSubmit={handleSubmit}
-                    status={status}
-                    stop={stop}
-                    attachments={attachments}
-                    setAttachments={setAttachments}
-                    messages={messages}
-                    setMessages={setMessages}
-                    append={append}
-                  />
-                )}
-              </form>
             </div>
           ) : (
             <>

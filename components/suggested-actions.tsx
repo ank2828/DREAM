@@ -53,29 +53,28 @@ function PureSuggestedActions({ chatId, append }: SuggestedActionsProps) {
   
   const suggestedActions: SuggestedAction[] = [
     {
-      title: 'Help me prep for my next meeting',
-      label: 'and tell me about the attendees',
-      action: 'Help me prep for my next meeting in my Google Calendar by telling me what it is and a bit about who the attendees are using a web search.',
-      appSlugs: ['app_13Gh2V'],
+      title: 'Debug my code',
+      label: 'and suggest optimizations',
+      action: 'Help me debug my latest code changes and suggest performance optimizations',
       webSearchIcon: true,
     },
     {
-      title: 'Tell me about my recent customers',
-      label: 'in Stripe and how much they spent',
-      action: 'Tell me about the most recent 5 customers in Stripe — who are they and how much were their invoices?',
+      title: 'Generate unit tests',
+      label: 'for my React components',
+      action: 'Generate comprehensive unit tests for my React components with Jest and React Testing Library',
+      appSlugs: ['app_OrZhaO'],
+    },
+    {
+      title: 'Review API documentation',
+      label: 'and create integration examples',
+      action: 'Review the API documentation and create practical integration examples with error handling',
+      webSearchIcon: true,
+    },
+    {
+      title: 'Optimize database queries',
+      label: 'for better performance',
+      action: 'Analyze my database queries and suggest optimizations to improve performance',
       appSlugs: ['app_OD5hrX'],
-    },
-    {
-      title: 'Draft a product changelog',
-      label: 'based on recently closed PRs',
-      action: 'Summarize the 10 most recently closed PRs in GitHub and draft a changelog announcement for me in a Notion doc.',
-      appSlugs: ['app_OrZhaO', 'app_X7Lhxr'],
-    },
-    {
-      title: 'Summarize my calendar',
-      label: 'for next week',
-      action: 'Summarize the events on my calendar for next week and give me some of the key takeaway, not every single detail.',
-      appSlugs: ['app_13Gh2V'],
     },
   ];
 
