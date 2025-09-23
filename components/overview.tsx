@@ -1,10 +1,7 @@
 import { motion } from 'framer-motion';
 import { Zap, Sparkles } from 'lucide-react';
-import { InfoBanner } from './info-banner';
-import { useAuthContext } from './session-provider';
 
 export const Overview = () => {
-  const { isAuthDisabled, isPersistenceDisabled } = useAuthContext();
 
   return (
     <motion.div
@@ -49,7 +46,6 @@ export const Overview = () => {
             </div>
           </div>
         </div>
-        <InfoBanner isAuthDisabled={isAuthDisabled} isPersistenceDisabled={isPersistenceDisabled} />
       </div>
     </motion.div>
   );
