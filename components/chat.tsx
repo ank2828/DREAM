@@ -16,6 +16,7 @@ import { toast } from 'sonner';
 import Link from 'next/link';
 import { useEffectiveSession } from '@/hooks/use-effective-session';
 import { Button } from '@/components/ui/button';
+import { signIn } from 'next-auth/react';
 
 export function Chat({
   id,
@@ -131,8 +132,8 @@ export function Chat({
               {/* Single Clear Glassmorphism Box */}
               <button
                 onClick={() => {
-                  // Use NextAuth's signIn with Google directly
-                  window.location.href = '/api/auth/signin/google'
+                  // Use NextAuth's signIn function with Google provider
+                  signIn('google', { callbackUrl: '/' })
                 }}
                 className="backdrop-blur-md bg-white/[0.06] hover:bg-white/[0.08] border border-white/[0.08] rounded-xl px-12 py-4 transition-all duration-300 hover:scale-[1.01]"
                 style={{
