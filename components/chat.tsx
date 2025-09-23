@@ -128,31 +128,18 @@ export function Chat({
           {/* Show welcome message only when there are no messages */}
           {messages.length === 0 ? (
             <div className="relative z-10 flex-1 flex flex-col justify-center items-center px-4">
-              {/* Glassmorphism Sign In Card */}
-              <div className="relative">
-                <div
-                  className="backdrop-blur-2xl bg-white/[0.08] border border-white/[0.15] rounded-3xl p-16 shadow-2xl min-w-[400px]"
-                  style={{
-                    boxShadow: '0 8px 32px 0 rgba(31, 38, 135, 0.37)',
-                    backdropFilter: 'blur(20px)',
-                    WebkitBackdropFilter: 'blur(20px)',
-                  }}
-                >
-                  <div className="text-center space-y-10">
-                    <Button
-                      onClick={() => window.location.href = '/api/auth/signin'}
-                      className="w-full backdrop-blur-xl bg-white/[0.15] hover:bg-white/[0.25] border border-white/[0.18] text-white font-medium py-8 px-12 text-xl rounded-2xl transition-all duration-500 shadow-2xl hover:shadow-[0_0_40px_rgba(255,255,255,0.3)] hover:scale-[1.02] hover:border-white/30"
-                      style={{
-                        backdropFilter: 'blur(10px)',
-                        WebkitBackdropFilter: 'blur(10px)',
-                      }}
-                      size="lg"
-                    >
-                      Sign In
-                    </Button>
-                  </div>
-                </div>
-              </div>
+              {/* Single Clear Glassmorphism Box */}
+              <button
+                onClick={() => window.location.href = '/api/auth/signin'}
+                className="backdrop-blur-md bg-white/[0.06] hover:bg-white/[0.08] border border-white/[0.08] rounded-xl px-12 py-4 transition-all duration-300 hover:scale-[1.01]"
+                style={{
+                  boxShadow: '0 4px 20px 0 rgba(31, 38, 135, 0.2)',
+                  backdropFilter: 'blur(10px)',
+                  WebkitBackdropFilter: 'blur(10px)',
+                }}
+              >
+                <span className="text-white/90 font-normal text-lg">Sign In</span>
+              </button>
             </div>
           ) : (
             <>
