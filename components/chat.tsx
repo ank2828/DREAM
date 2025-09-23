@@ -17,6 +17,7 @@ import Link from 'next/link';
 import { useEffectiveSession } from '@/hooks/use-effective-session';
 import { Button } from '@/components/ui/button';
 import { signIn } from 'next-auth/react';
+import Image from 'next/image';
 
 export function Chat({
   id,
@@ -114,16 +115,17 @@ export function Chat({
   if (!isSignedIn) {
     return (
       <>
-        <div className="relative flex flex-col min-w-0 h-dvh overflow-hidden">
-          {/* Sunset background image */}
-          <div
-            className="absolute inset-0 z-0"
-            style={{
-              backgroundImage: `url('/images/ChatGPT Image Sep 22, 2025, 09_30_13 PM.png')`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              backgroundRepeat: 'no-repeat'
-            }}
+        <div className="relative flex flex-col min-w-0 h-dvh overflow-hidden sunset-background">
+          {/* Optimized sunset background image with preloading */}
+          <Image
+            src="/images/ChatGPT Image Sep 22, 2025, 09_30_13 PM.png"
+            alt="Sunset city background"
+            fill
+            priority
+            quality={90}
+            className="object-cover z-0"
+            placeholder="blur"
+            blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWEREiMxUf/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyJckliyjqTzSlT54b6bk+h0R//2Q=="
           />
 
           {/* Show welcome message only when there are no messages */}

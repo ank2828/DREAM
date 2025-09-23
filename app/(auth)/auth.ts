@@ -48,7 +48,7 @@ export const {
           response_type: "code"
         }
       },
-      checks: ["state"] // Disable PKCE check
+      checks: [] // Remove state check too
     })
   ],
   callbacks: {

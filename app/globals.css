@@ -12,6 +12,16 @@ div[class*="pipedream"] {
   display: none !important;
 }
 
+/* Smooth image loading with gradient fallback */
+.sunset-background {
+  background: linear-gradient(180deg,
+    rgb(139, 42, 99) 0%,
+    rgb(255, 149, 96) 35%,
+    rgb(255, 204, 128) 60%,
+    rgb(139, 42, 99) 100%
+  );
+}
+
 :root {
     --foreground-rgb: 0, 0, 0;
     --background-start-rgb: 214, 219, 220;
