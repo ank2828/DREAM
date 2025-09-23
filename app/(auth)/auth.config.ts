@@ -2,9 +2,6 @@ import type { NextAuthConfig } from "next-auth"
 import { isAuthDisabled } from "@/lib/constants"
 
 export const authConfig = {
-  pages: {
-    signIn: "/api/auth/signin",
-  },
   session: {
     strategy: "jwt"
   },

@@ -2,6 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Hide any Pipedream SDK development branding */
+[data-pipedream-branding],
+.pipedream-header,
+.pipedream-banner,
+header:has(a[href*="pipedream"]),
+nav:has(a[href*="pipedream"]),
+div[class*="pipedream"] {
+  display: none !important;
+}
+
 :root {
     --foreground-rgb: 0, 0, 0;
     --background-start-rgb: 214, 219, 220;

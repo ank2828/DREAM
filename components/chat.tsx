@@ -130,7 +130,10 @@ export function Chat({
             <div className="relative z-10 flex-1 flex flex-col justify-center items-center px-4">
               {/* Single Clear Glassmorphism Box */}
               <button
-                onClick={() => window.location.href = '/api/auth/signin'}
+                onClick={() => {
+                  // Use NextAuth's signIn with Google directly
+                  window.location.href = '/api/auth/signin/google'
+                }}
                 className="backdrop-blur-md bg-white/[0.06] hover:bg-white/[0.08] border border-white/[0.08] rounded-xl px-12 py-4 transition-all duration-300 hover:scale-[1.01]"
                 style={{
                   boxShadow: '0 4px 20px 0 rgba(31, 38, 135, 0.2)',
