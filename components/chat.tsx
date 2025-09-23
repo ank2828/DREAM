@@ -109,35 +109,56 @@ export function Chat({
     );
   }
 
-  // Layout adjustment for signed-out users
+  // Layout adjustment for signed-out users with sunset background
   if (!isSignedIn) {
     return (
       <>
-        <div className="flex flex-col min-w-0 h-dvh bg-background">
+        <div className="relative flex flex-col min-w-0 h-dvh overflow-hidden">
+          {/* Sunset gradient background mimicking the LA/Miami vibe */}
+          <div
+            className="absolute inset-0 z-0"
+            style={{
+              background: `
+                linear-gradient(
+                  to bottom,
+                  #2D1B69 0%,
+                  #8B3A62 25%,
+                  #CD5C5C 40%,
+                  #FF6B6B 55%,
+                  #FFA07A 70%,
+                  #FFB347 85%,
+                  #4A4E69 100%
+                )`
+            }}
+          />
+
           {/* Show welcome message only when there are no messages */}
           {messages.length === 0 ? (
-            <div className="flex-1 flex flex-col justify-center items-center px-4">
-              <div className="text-center mb-8 max-w-3xl">
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 mb-2">
-                  <h1 className="text-3xl font-bold max-w-[280px] sm:max-w-none leading-tight bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">Thunderbird Labs AI Assistant</h1>
-                  <span className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white text-xs font-medium px-2.5 py-0.5 rounded mt-1 sm:mt-0">
-                    Beta
-                  </span>
+            <div className="relative z-10 flex-1 flex flex-col justify-center items-center px-4">
+              {/* Glassmorphism Sign In Card */}
+              <div className="relative">
+                <div
+                  className="backdrop-blur-2xl bg-white/[0.08] border border-white/[0.15] rounded-3xl p-16 shadow-2xl min-w-[400px]"
+                  style={{
+                    boxShadow: '0 8px 32px 0 rgba(31, 38, 135, 0.37)',
+                    backdropFilter: 'blur(20px)',
+                    WebkitBackdropFilter: 'blur(20px)',
+                  }}
+                >
+                  <div className="text-center space-y-10">
+                    <Button
+                      onClick={() => window.location.href = '/api/auth/signin'}
+                      className="w-full backdrop-blur-xl bg-white/[0.15] hover:bg-white/[0.25] border border-white/[0.18] text-white font-medium py-8 px-12 text-xl rounded-2xl transition-all duration-500 shadow-2xl hover:shadow-[0_0_40px_rgba(255,255,255,0.3)] hover:scale-[1.02] hover:border-white/30"
+                      style={{
+                        backdropFilter: 'blur(10px)',
+                        WebkitBackdropFilter: 'blur(10px)',
+                      }}
+                      size="lg"
+                    >
+                      Sign In
+                    </Button>
+                  </div>
                 </div>
-                <p
-                  className="text-muted-foreground max-w-sm mx-auto mb-8"
-                >
-                  Accelerate your development with AI-powered assistance and seamless API integrations
-                </p>
-
-                {/* Simple Sign In Button */}
-                <Button
-                  onClick={() => window.location.href = '/api/auth/signin'}
-                  className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white hover:from-blue-700 hover:to-cyan-700 px-8 py-6 text-lg font-medium"
-                  size="lg"
-                >
-                  Sign In with Google
-                </Button>
               </div>
             </div>
           ) : (
